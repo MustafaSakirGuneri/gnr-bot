@@ -1,4 +1,4 @@
-# GNR-BOT | E-Ticaret Otomasyon Sistemi | E-Commerce Automation Tool
+# GNR-BOT | E-Ticaret v1.0 / temel mimari | E-Commerce Automation Tool (basic architecture)
 
 Python, Selenium ve Tkinter kullanilarak gelistirilmis, coklu urun ve ilan yonetimini otomatiklestiren masaustu otomasyon araci.
 
@@ -35,8 +35,7 @@ Python, Selenium ve Tkinter kullanilarak gelistirilmis, coklu urun ve ilan yonet
 
 
    ENGLISH
-
-   Features
+## Features
 Graphical User Interface (GUI): User-friendly panel designed with Tkinter.
 
 Multi-Data Source: Dynamic data reading and processing from Excel (.xlsx), CSV, and TXT files.
@@ -47,7 +46,18 @@ Dynamic XPath & Form Management: Automated filling of product names, SKUs, price
 
 Image Automation: Bulk uploading of product images (JPG, PNG, WEBP) from the working folder.
 
- Tech Stack
+
+
+## Challenges & Troubleshooting
+
+Some technical challenges encountered during development and how they were resolved:
+
+* **Dynamic XPath & Click Interceptions:** Elements disappearing due to page load delays or standard `click()` calls failing were resolved by integrating `WebDriverWait`, `ExpectedConditions` (EC), and fallback JavaScript clicks (`execute_script("arguments[0].click();", el)`).
+* **GUI Freezing:** Long-running Selenium loops and `time.sleep` delays caused the Tkinter interface to lock up. This was completely eliminated by moving the bot's execution logic into a separate background thread (`threading`).
+* **Ambiguous Button Selectors:** Similar HTML structures with overlapping save button classes (such as `bg-secondary-container` and `bg-first-container`) caused targeting conflicts, which were bypassed using scoped `ancestor` XPath filters and custom selectors.
+
+
+## Tech Stack
 Python
 
 Selenium (Web Automation)
@@ -58,12 +68,10 @@ Pandas (Data Processing)
 
 Webdriver Manager
 
- Installation & Usage
+## Installation & Usage
 Clone or download the repository:
 
-Bash
+## Bash
 git clone https://github.com/KULLANICI_ADIN/gnr-bot.git
 Install the required dependencies:
-
-Bash
 pip install pandas selenium webdriver-manager
